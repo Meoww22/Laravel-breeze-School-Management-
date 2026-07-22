@@ -1,0 +1,157 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', system-ui, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(
+        135deg,
+        #020617,
+        #1f2101,
+        #0b132b
+    );
+    background-size: 200% 200%;
+    animation: gradientFlow 9s ease infinite;
+    color: #ffffff;
+}
+
+@keyframes gradientFlow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.page-wrapper {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.register-card {
+    width: 100%;
+    max-width: 420px;
+    padding: 36px;
+    background: rgba(0, 0, 0, 0.32);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-radius: 28px;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.7);
+    opacity: 0;
+    transform: translateY(40px) scale(0.95);
+    animation: cardAppear 0.9s ease forwards;
+}
+
+@keyframes cardAppear {
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.register-card h1 {
+    font-size: 24px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.field {
+    margin-bottom: 16px;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards;
+}
+
+.field:nth-child(1) { animation-delay: 0.2s; }
+.field:nth-child(2) { animation-delay: 0.3s; }
+.field:nth-child(3) { animation-delay: 0.4s; }
+.field:nth-child(4) { animation-delay: 0.5s; }
+.field:nth-child(5) { animation-delay: 0.6s; }
+
+@keyframes fadeUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 14px;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid #9ca3af;
+    background: rgba(0, 0, 0, 0.25);
+    color: #ffffff;
+    outline: none;
+    transition: 0.3s;
+}
+
+input:focus,
+select:focus {
+    border-color: #fbbc04;
+    box-shadow: 0 0 0 2px rgba(251,188,4,0.2);
+}
+
+button {
+    width: 100%;
+    margin-top: 10px;
+    padding: 14px;
+    background: #fbbc04;
+    color: #000;
+    border: none;
+    border-radius: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards;
+    animation-delay: 0.8s;
+}
+
+button:hover {
+    background: #e0a800;
+    transform: translateY(-3px);
+    box-shadow: 0 14px 28px rgba(251,188,4,0.35);
+}
+
+.error {
+    color: #ef4444;
+    font-size: 13px;
+    margin-top: 4px;
+}
+
+.login-link {
+    margin-top: 18px;
+    text-align: center;
+    font-size: 14px;
+}
+
+.login-link a {
+    color: #60a5fa;
+    text-decoration: none;
+}
+
+.login-link a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+    .register-card {
+        padding: 28px;
+    }
+
+    .register-card h1 {
+        font-size: 22px;
+    }
+}

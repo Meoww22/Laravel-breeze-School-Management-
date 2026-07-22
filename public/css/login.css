@@ -1,0 +1,162 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', system-ui, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(
+        135deg,
+        #020617,
+        #1f2101,
+        #0b132b
+    );
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    animation: bgShift 8s ease infinite;
+}
+
+@keyframes bgShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.login-wrapper {
+    width: 100%;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 420px;
+    padding: 36px;
+    background: rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-radius: 26px;
+    box-shadow: 0 30px 70px rgba(0,0,0,0.7);
+    transform: translateY(30px) scale(0.95);
+    opacity: 0;
+    animation: cardEnter 0.9s ease forwards;
+}
+
+@keyframes cardEnter {
+    to {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+}
+
+.login-card h1 {
+    text-align: center;
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 32px;
+    letter-spacing: 0.5px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 14px;
+    color: #d1d5db;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 14px 16px;
+    border-radius: 14px;
+    background: rgba(0, 0, 0, 0.45);
+    border: 1px solid #9ca3af;
+    color: #ffffff;
+    font-size: 15px;
+    outline: none;
+    transition: 
+        border-color 0.3s ease,
+        box-shadow 0.3s ease,
+        transform 0.2s ease;
+}
+
+.form-group input:focus {
+    border-color: #fbbc04;
+    box-shadow: 0 0 0 3px rgba(251,188,4,0.25);
+    transform: scale(1.02);
+}
+
+.error {
+    color: #ef4444;
+    font-size: 13px;
+    margin-top: 6px;
+}
+
+.login-btn {
+    width: 100%;
+    padding: 15px;
+    margin-top: 12px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #fbbc04, #ffd24d);
+    color: #000;
+    font-weight: 700;
+    font-size: 16px;
+    border: none;
+    cursor: pointer;
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        background 0.3s ease;
+}
+
+.login-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 30px rgba(251,188,4,0.4);
+    background: linear-gradient(135deg, #ffd24d, #fbbc04);
+}
+
+.login-btn:active {
+    transform: scale(0.97);
+}
+
+/* TabletsSsSsSsSsSsSsSs */
+@media (max-width: 768px) {
+    .login-card {
+        padding: 30px;
+        border-radius: 22px;
+    }
+
+    .login-card h1 {
+        font-size: 24px;
+    }
+}
+
+/* MobilEeEeEeEeEeEeEeEeEee */
+@media (max-width: 480px) {
+    .login-card {
+        padding: 26px 22px;
+        border-radius: 20px;
+    }
+
+    .login-card h1 {
+        font-size: 22px;
+    }
+
+    .form-group input {
+        padding: 13px;
+        font-size: 14px;
+    }
+
+    .login-btn {
+        padding: 14px;
+        font-size: 15px;
+    }
+}
